@@ -6,16 +6,17 @@
 :root {
   color-scheme: light dark;
   --yellow: #ffd62e;
-  --violet: #25105c;       /* footer, and text on yellow */
+  --black: #161616;
 
   --page: #fff;
-  --text: #21143f;
-  --quiet: #635a7a;
-  --link: #5a24d6;
-  --line: #e4e0ee;
-  --code: #f5f3fb;
+  --text: #1a1a1a;
+  --quiet: #626262;
+  --link: #0b57d0;
+  --line: #e2e2e2;
+  --code: #f5f5f5;
   --band: var(--yellow);
-  --band-text: var(--violet);
+  --band-text: var(--black);
+  --foot: var(--black);
   --string: #a8174f;
   --number: #a34700;
   --sans: "Familjen Grotesk", system-ui, sans-serif;
@@ -24,14 +25,15 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --page: #150c2b;
-    --text: #ece8f7;
-    --quiet: #aea4c9;
-    --link: #ffd62e;
-    --line: #382b5c;
-    --code: #20153d;
-    --band: #40209c;
-    --band-text: #ffd62e;
+    --page: #141414;
+    --text: #eee;
+    --quiet: #adadad;
+    --link: var(--yellow);
+    --line: #444;
+    --code: #222;
+    --band: #242424;
+    --band-text: var(--yellow);
+    --foot: #242424;
     --string: #ff9fc0;
     --number: #ffbd7a;
   }
@@ -152,7 +154,7 @@ code { font-family: var(--mono); font-size: .84em; }
 #results p { margin: 6px 0 0; font-size: 1.02rem; line-height: 1.5; }
 
 /* Footer */
-.foot { background: var(--violet); color: #fff; }
+.foot { background: var(--foot); color: #fff; }
 .foot .wrap { padding-block: clamp(36px, 5vw, 64px) 28px; }
 .foot h2 { margin: 0 0 14px; font-size: 1.1rem; }
 .foot ul { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 0; padding: 0; list-style: none; font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 700; }
