@@ -3,7 +3,8 @@ layout: post
 title:  "Should employees be promoted at random? Science says: “IDK, maybe?”"
 labels: [math, business]
 categories: [math, business]
-image: assets/images/peter_principle.png
+image: /assets/images/peter_principle.png
+cover_fit: contain
 ---
 > "In a hierarchy every employee tends to rise to his level of incompetence" <br/><br/>
 > -- Dr. Laurence J. Peter

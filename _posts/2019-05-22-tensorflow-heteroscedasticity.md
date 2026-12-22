@@ -2,7 +2,8 @@
 layout: post
 title:  "Deep Learning, Heteroscedasticity, and TensorFlow Probability"
 categories: [machine learning, statistics, TensorFlow]
-image: assets/images/tf_logo.png
+image: /assets/images/tf_logo.png
+cover_fit: contain
 mathjax: True
 ---
 

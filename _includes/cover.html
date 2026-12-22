@@ -1,6 +1,6 @@
-{%- comment -%} Tinted cover image. Set `thumb` in a post's front matter to use a lighter file on listings, and `cover_lift` (e.g. 1.8) to brighten a dark image when it is tinted. {%- endcomment -%}
+{%- comment -%} Cover image. In a post's front matter, `thumb` gives listings a lighter file and `cover_fit: contain` shows a diagram uncropped. {%- endcomment -%}
 {%- assign src = include.post.thumb | default: include.post.image -%}
-<span class="cover"{% if include.post.cover_lift %} style="--lift: {{ include.post.cover_lift }}; --punch: 1.65"{% endif %}>
+<span class="cover{% if include.post.cover_fit == 'contain' %} contain{% endif %}">
   {%- if src -%}
   <img src="{% if src contains '://' %}{{ src }}{% else %}{{ src | relative_url }}{% endif %}" alt=""{% unless include.eager %} loading="lazy"{% endunless %}>
   {%- endif -%}

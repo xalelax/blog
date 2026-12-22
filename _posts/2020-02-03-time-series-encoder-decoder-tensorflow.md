@@ -3,7 +3,8 @@ layout: post
 title:  "Time Series Forecasting with an LSTM Encoder/Decoder in TensorFlow 2.0"
 labels: [deep learning, machine learning]
 categories: [deep learning, machine learning]
-image: assets/images/encdec.png
+image: /assets/images/encdec.png
+cover_fit: contain
 ---
 
 In this post

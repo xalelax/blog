@@ -2,8 +2,7 @@
 layout: post
 title:  "Hello, World!"
 categories: blog
-image: assets/images/keyboard.jpg
-cover_lift: 2
+image: /assets/images/keyboard.jpg
 ---
 
 Hello everyone!

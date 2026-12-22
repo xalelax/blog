@@ -3,8 +3,7 @@ layout: post
 title: "How to visualize hypergraphs with Python and networkx - The Easy Way"
 labels: [math]
 categories: [math]
-image: assets/images/hypergraphs.png
-cover_lift: 2
+image: /assets/images/hypergraphs.png
 ---
 
 Graphs are awesome, hypergraphs are hyperawesome! Hypergraphs are a generalization of graphs

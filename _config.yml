@@ -4,7 +4,8 @@ title: "Alessandro Angioi"
 tagline: "Notes on science, technology, and coding"
 description: "My personal site/blog. Mainly about science, technology, and coding."
 baseurl: ""
-google_analytics: 'UA-129599161-1'
+# Google Analytics 4 measurement ID (starts with G-). Analytics is off while this is empty.
+google_analytics:
 disqus: 'angioi'
 include: ["_pages"]
 permalink: /:title/
