@@ -186,7 +186,17 @@ code { font-family: var(--mono); font-size: .84em; }
   .prose { font-size: 1.1rem; }
   .prose p > img.col-7 { width: 100%; }
 }
+/* Phones: a small image beside the title, with the preview and topics underneath */
+@media (max-width: 600px) {
+  .row { grid-template-columns: minmax(0, 1fr) 112px; grid-template-rows: auto 1fr; gap: 0 16px; padding-block: 22px; }
+  .row > div { display: contents; }
+  .row .pic { grid-area: 1 / 2 / span 2; margin-bottom: 12px; }
+  .row .cover.contain { padding: 5px; }
+  .row .date { grid-area: 1 / 1; font-size: .94rem; }
+  .row h3 { grid-area: 2 / 1; margin: 2px 0 12px; font-size: 1.25rem; }
+  .row p, .row .topics { grid-column: 1 / -1; }
+  .row p { display: -webkit-box; overflow: hidden; margin-bottom: 14px; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+}
 @media (max-width: 520px) {
-  .row { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .grid, .grid.two { grid-template-columns: minmax(0, 1fr); }
 }
