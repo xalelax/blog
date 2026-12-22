@@ -1,14 +1,16 @@
-<section class="disqus">
-    <div id="disqus_thread"></div>
-    <script type="text/javascript">
-        var disqus_shortname = '{{site.disqus}}'; 
-        var disqus_developer = 0;
-        (function() {
-            var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
-            dsq.src = window.location.protocol + '//' + disqus_shortname + '.disqus.com/embed.js';
-            (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
-        })();
-    </script>
-    <noscript>Please enable JavaScript to view the <a href="http://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-    <a href="http://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+<section class="comments wrap" id="comments">
+  <h2>Comments</h2>
+  <div id="disqus_thread"></div>
+  <noscript>Please enable JavaScript to view the comments.</noscript>
 </section>
+<script>
+  // Load Disqus only once the reader gets near the comments.
+  new IntersectionObserver(function (entries, observer) {
+    if (!entries[0].isIntersecting) return;
+    observer.disconnect();
+    var s = document.createElement('script');
+    s.src = 'https://{{ site.disqus }}.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    document.head.appendChild(s);
+  }, { rootMargin: '600px' }).observe(document.getElementById('comments'));
+</script>

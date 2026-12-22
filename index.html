@@ -1,61 +1,32 @@
 ---
 layout: default
-title: Home
 ---
-
-<!--{% if page.url == "/" %}-->
-
-<!-- Featured
-================================================== -->
-<!--<section class="featured-posts">
-    <div class="section-title">
-        <h2><span>Featured</span></h2>
+{% assign first = paginator.posts | first %}
+{% if paginator.page == 1 %}
+<div class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>{{ site.tagline }}</h1>
+      <div class="latest">
+        <h2><a href="{{ first.url | relative_url }}">{{ first.title }}</a></h2>
+        <p>{{ first.excerpt | strip_html | truncatewords: 26 }}</p>
+        <p class="meta">{% include meta.html post=first %}</p>
+      </div>
     </div>
-    <div class="row">
-
-    {% for post in site.posts %}
-
-        {% if post.featured == true %}
-
-            {% include featuredbox.html %}
-
-        {% endif %}
-
-    {% endfor %}
-
-    </div>
-</section>
-
-{% endif %}-->
-
-<!-- Posts Index
-================================================== -->
-<section class="recent-posts">
-
-    <div class="section-title">
-
-        <h2><span>Posts Index</span></h2>
-
-    </div>
-
-    <div class="row listrecent">
-
-        {% for post in paginator.posts %}
-
-        {% include postbox.html %}
-
-        {% endfor %}
-
-    </div>
-
-</section>
-
-<!-- Pagination
-================================================== -->
-<div class="bottompagination">
-<div class="pointerup"><i class="fa fa-caret-up"></i></div>
-<span class="navigation" role="navigation">
-    {% include pagination.html %}
-</span>
+    <a class="pic" href="{{ first.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include cover.html post=first eager=true %}</a>
+  </div>
 </div>
-
+{% else %}
+<div class="band"><div class="wrap"><h1>Older posts</h1></div></div>
+{% endif %}
+<section class="wrap list" aria-label="Posts">
+  <ul class="grid">
+    {% for post in paginator.posts %}{% unless paginator.page == 1 and forloop.first %}{% include card.html %}{% endunless %}{% endfor %}
+  </ul>
+  {% if paginator.total_pages > 1 %}
+  <nav class="pages" aria-label="Pages">
+    {% if paginator.previous_page %}<a href="{{ paginator.previous_page_path | relative_url }}">Newer posts</a>{% endif %}
+    {% if paginator.next_page %}<a href="{{ paginator.next_page_path | relative_url }}">Older posts</a>{% endif %}
+  </nav>
+  {% endif %}
+</section>

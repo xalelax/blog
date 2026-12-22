@@ -5,6 +5,7 @@ labels: [math, statistics]
 mathjax: true
 categories: [math, statistics]
 image: assets/images/borwein.png
+thumb: assets/images/small/borwein.jpg
 ---
 
 The ability to see common patterns and analogies, to conjecture universal

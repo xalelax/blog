@@ -1,0 +1,2 @@
+<time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: "%-d %B %Y" }}</time>
+{%- for category in include.post.categories %}, <a href="{{ '/categories' | relative_url }}#{{ category | replace: ' ', '-' }}">{{ category }}</a>{% endfor %}

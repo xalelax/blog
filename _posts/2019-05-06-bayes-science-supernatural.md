@@ -5,6 +5,7 @@ labels: [statistics, philosophy]
 mathjax: true
 categories: [statistics, philosophy]
 image: assets/images/ghost.jpg
+thumb: assets/images/small/ghost.jpg
 ---
 
 Fun fact: Bayes' Theorem,
