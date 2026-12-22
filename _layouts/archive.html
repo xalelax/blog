@@ -3,7 +3,7 @@ layout: default
 ---
 <div class="band"><div class="wrap"><h1>{{ page.title | capitalize }}</h1></div></div>
 <div class="wrap list">
-  <ul class="grid">
-    {% for post in page.posts %}{% include card.html %}{% endfor %}
+  <ul class="rows">
+    {% for post in page.posts %}{% include row.html %}{% endfor %}
   </ul>
 </div>

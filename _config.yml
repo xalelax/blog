@@ -26,7 +26,7 @@ jekyll-archives:
   permalinks:
     category: '/category/:name/'
     
-# Pagination (the home page shows the newest post large, then rows of three)
+# Pagination (the home page shows the newest post large, then the rest by year)
 paginate: 13
 paginate_path: /page:num/
     

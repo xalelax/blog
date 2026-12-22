@@ -4,10 +4,10 @@ layout: default
 <div class="band"><div class="wrap"><h1>Tags</h1></div></div>
 {% assign groups = site.tags | sort %}
 {% for group in groups %}
-<section class="wrap list" id="{{ group[0] | replace: ' ', '-' }}">
+<section class="wrap group" id="{{ group[0] | replace: ' ', '-' }}">
   <h2>{{ group[0] }}</h2>
-  <ul class="grid">
-    {% for post in group[1] %}{% include card.html %}{% endfor %}
+  <ul class="rows">
+    {% for post in group[1] %}{% include row.html %}{% endfor %}
   </ul>
 </section>
 {% endfor %}

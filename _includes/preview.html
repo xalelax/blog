@@ -1,0 +1,3 @@
+{%- comment -%} Opening words of a post, without footnote marks or math delimiters. Set `description` in the front matter to write your own. {%- endcomment -%}
+{%- assign text = include.post.description | default: include.post.excerpt | replace: '<sup', '<!--' | replace: '</sup>', '-->' | strip_html | replace: '\(', '' | replace: '\)', '' | normalize_whitespace -%}
+{{ text | truncatewords: include.words, '…' }}

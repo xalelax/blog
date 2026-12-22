@@ -4,8 +4,9 @@ layout: default
 <article>
   <header class="band{% if page.image %} has-image{% endif %}">
     <div class="wrap narrow">
+      {% include date.html post=page %}{% if page.last_modified_at %} <span class="date">Updated {{ page.last_modified_at | date: "%-d %B %Y" }}</span>{% endif %}
       <h1>{{ page.title }}</h1>
-      <p class="meta">{% include meta.html post=page %}{% if page.last_modified_at %} (updated {{ page.last_modified_at | date: "%-d %B %Y" }}){% endif %}</p>
+      {% include topics.html post=page %}
     </div>
   </header>
   {% if page.image %}
