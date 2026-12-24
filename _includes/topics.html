@@ -1,0 +1,3 @@
+<ul class="topics" aria-label="Topics">
+  {% for category in include.post.categories %}<li><a href="{{ '/categories' | relative_url }}#{{ category | replace: ' ', '-' }}">{{ category }}</a></li>{% endfor %}
+</ul>

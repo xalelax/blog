@@ -18,4 +18,5 @@ group :jekyll_plugins do
     gem 'kramdown'
     gem 'rouge'
     gem 'kramdown-parser-gfm'
+    gem 'bigdecimal' # needed by liquid; not bundled with Ruby since 3.4
 end

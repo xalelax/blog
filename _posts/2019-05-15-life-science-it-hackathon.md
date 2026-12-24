@@ -4,6 +4,7 @@ title:  "{Life Science} meets IT Hackathon, or how we built a wearable device in
 labels: [IoT, wearables, blog]
 categories: [IoT, blog]
 image: /assets/images/glove.jpg
+thumb: /assets/images/small/glove.jpg
 mathjax: false
 ---
 

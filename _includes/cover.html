@@ -1,0 +1,7 @@
+{%- comment -%} Cover image. In a post's front matter, `thumb` gives listings a lighter file and `cover_fit: contain` shows a diagram uncropped. {%- endcomment -%}
+{%- assign src = include.post.thumb | default: include.post.image -%}
+<span class="cover{% if include.post.cover_fit == 'contain' %} contain{% endif %}">
+  {%- if src -%}
+  <img src="{% if src contains '://' %}{{ src }}{% else %}{{ src | relative_url }}{% endif %}" alt=""{% unless include.eager %} loading="lazy"{% endunless %}>
+  {%- endif -%}
+</span>

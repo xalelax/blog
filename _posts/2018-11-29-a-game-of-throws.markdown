@@ -4,7 +4,7 @@ title:  "A Game of Throws"
 labels: [math, statistics, science]
 mathjax: true
 categories: [math, statistics]
-image: assets/images/dice.jpg
+image: /assets/images/dice.jpg
 ---
 
 I recently had the chance to mentor a high school student who was doing

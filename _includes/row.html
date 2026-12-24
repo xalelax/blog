@@ -1,0 +1,9 @@
+<li class="row">
+  <a class="pic" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include cover.html post=post %}</a>
+  <div>
+    {% include date.html post=post %}
+    <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+    <p>{% include preview.html post=post words=36 %}</p>
+    {% include topics.html post=post %}
+  </div>
+</li>

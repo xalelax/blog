@@ -1,0 +1,7 @@
+<li class="card">
+  <a href="{{ post.url | relative_url }}">
+    {% include cover.html post=post %}
+    <h3>{{ post.title }}</h3>
+  </a>
+  {% include date.html post=post %}
+</li>

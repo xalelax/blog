@@ -2,7 +2,8 @@
 layout: post
 title:  "On Differentiable Neural Architecture Search, DARTS, and Auto-Deeplab"
 categories: [deep learning, math]
-image: assets/images/dnas.png
+image: /assets/images/dnas.png
+cover_fit: contain
 mathjax: True
 ---
 

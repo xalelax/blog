@@ -3,7 +3,7 @@ layout: post
 title:  "Transfer learning made easy: let's build a dog breed classifier!"
 labels: [deep learning, machine learning]
 categories: [deep learning, machine learning]
-image: assets/images/doge.jpg
+image: /assets/images/doge.jpg
 ---
 
 In this post, I want to showcase how simple it has become to perform transfer learning

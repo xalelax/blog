@@ -1,0 +1,12 @@
+---
+layout: page
+title: Search
+permalink: /search/
+---
+<form id="search" role="search">
+  <label for="q">Search all posts</label>
+  <input id="q" name="q" type="search" autocomplete="off" autofocus>
+</form>
+<p id="status" role="status"></p>
+<ul id="results"></ul>
+<script src="{{ '/assets/js/search.js' | relative_url }}" data-index="{{ '/search.json' | relative_url }}"></script>

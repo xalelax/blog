@@ -1,61 +1,33 @@
 ---
 layout: default
-title: Home
 ---
-
-<!--{% if page.url == "/" %}-->
-
-<!-- Featured
-================================================== -->
-<!--<section class="featured-posts">
-    <div class="section-title">
-        <h2><span>Featured</span></h2>
-    </div>
-    <div class="row">
-
-    {% for post in site.posts %}
-
-        {% if post.featured == true %}
-
-            {% include featuredbox.html %}
-
-        {% endif %}
-
-    {% endfor %}
-
-    </div>
+{% assign first = paginator.posts | first %}
+{% if paginator.page == 1 %}
+<div class="band hero"><div class="wrap"><h1>{{ site.tagline }}</h1></div></div>
+<section class="wrap latest" aria-label="Latest post">
+  <a class="pic" href="{{ first.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include cover.html post=first eager=true %}</a>
+  <div>
+    {% include date.html post=first %}
+    <h2><a href="{{ first.url | relative_url }}">{{ first.title }}</a></h2>
+    <p>{% include preview.html post=first words=45 %}</p>
+    {% include topics.html post=first %}
+  </div>
 </section>
-
-{% endif %}-->
-
-<!-- Posts Index
-================================================== -->
-<section class="recent-posts">
-
-    <div class="section-title">
-
-        <h2><span>Posts Index</span></h2>
-
-    </div>
-
-    <div class="row listrecent">
-
-        {% for post in paginator.posts %}
-
-        {% include postbox.html %}
-
-        {% endfor %}
-
-    </div>
-
+{% assign posts = paginator.posts | slice: 1, 1000 %}
+{% else %}
+<div class="band"><div class="wrap"><h1>Older posts</h1></div></div>
+{% assign posts = paginator.posts %}
+{% endif %}
+{% assign years = posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for year in years %}
+<section class="wrap group">
+  <h2>{{ year.name }}</h2>
+  <ul class="rows">{% for post in year.items %}{% include row.html %}{% endfor %}</ul>
 </section>
-
-<!-- Pagination
-================================================== -->
-<div class="bottompagination">
-<div class="pointerup"><i class="fa fa-caret-up"></i></div>
-<span class="navigation" role="navigation">
-    {% include pagination.html %}
-</span>
-</div>
-
+{% endfor %}
+{% if paginator.total_pages > 1 %}
+<nav class="wrap pages" aria-label="Pages">
+  {% if paginator.previous_page %}<a href="{{ paginator.previous_page_path | relative_url }}">Newer posts</a>{% endif %}
+  {% if paginator.next_page %}<a href="{{ paginator.next_page_path | relative_url }}">Older posts</a>{% endif %}
+</nav>
+{% endif %}
